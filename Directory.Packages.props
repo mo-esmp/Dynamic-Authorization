@@ -10,21 +10,24 @@
     build of a multi-targeted project, which has no TargetFramework, still sees a version.
   -->
   <PropertyGroup>
-    <AspNetCoreBaselineVersion>10.0.0</AspNetCoreBaselineVersion>
-    <AspNetCoreVersion>10.0.15</AspNetCoreVersion>
-    <EntityFrameworkCoreVersion>10.0.15</EntityFrameworkCoreVersion>
+    <AspNetCoreBaselineVersion>10.0.16</AspNetCoreBaselineVersion>
+    <AspNetCoreVersion>10.0.16</AspNetCoreVersion>
+    <EntityFrameworkCoreVersion>10.0.16</EntityFrameworkCoreVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
-    <AspNetCoreBaselineVersion>11.0.0</AspNetCoreBaselineVersion>
-    <AspNetCoreVersion>11.0.0</AspNetCoreVersion>
-    <EntityFrameworkCoreVersion>11.0.0</EntityFrameworkCoreVersion>
+    <AspNetCoreBaselineVersion>11.0.1</AspNetCoreBaselineVersion>
+    <AspNetCoreVersion>11.0.1</AspNetCoreVersion>
+    <EntityFrameworkCoreVersion>11.0.1</EntityFrameworkCoreVersion>
   </PropertyGroup>
 
   <!--
     The packages depend on the first release of the major version they are built for, so that an application chooses
-    its own patch version instead of being forced onto ours. Samples and tests run on the latest patch; transitive
-    pinning applies it to the packages they get through the libraries as well.
+    its own patch version instead of being forced onto ours. The exception is a release with a known vulnerability:
+    the baseline then moves up to the first patch that fixes it, so no application gets the vulnerable version through
+    us (ASP.NET Core Identity: GHSA-47j5-f64q-w7xc, fixed in 10.0.16 and 11.0.1). EF Core shares the baseline because
+    each Identity patch is built against the EF Core patch of the same number. Samples and tests run on the latest
+    patch; transitive pinning applies it to the packages they get through the libraries as well.
   -->
   <ItemGroup Label="Libraries" Condition="'$(IsPackable)' == 'true'">
     <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="$(AspNetCoreBaselineVersion)" />
@@ -37,7 +40,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Libraries">
-    <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="11.1.0" />
   </ItemGroup>
 
   <ItemGroup Label="Samples and tests">
@@ -45,7 +48,7 @@
     <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="$(AspNetCoreVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="$(EntityFrameworkCoreVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="$(EntityFrameworkCoreVersion)" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
